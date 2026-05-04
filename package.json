@@ -1,6 +1,6 @@
 {
   "name": "local-bot-client",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A local desktop app for chatting through Discord bots, viewing logs, and sending messages in real time.",
   "main": "main.js",
   "homepage": "./",
