@@ -1,6 +1,6 @@
 {
   "name": "local-bot-client",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A local desktop app for chatting through Discord bots, viewing logs, and sending messages in real time.",
   "main": "main.js",
   "homepage": "./",
@@ -8,6 +8,8 @@
     "start": "electron .",
     "dev": "electron . --dev",
     "web": "node web-server.js",
+    "diagnose": "node diagnose.js",
+    "fix": "node fix.js",
     "mobile:init": "npx cap init",
     "mobile:add:android": "npx cap add android",
     "mobile:add:ios": "npx cap add ios",

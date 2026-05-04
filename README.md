@@ -16,6 +16,38 @@ Your bot. Your control. Chat, manage, and monitor your Discord bot locally with 
 
 ## Setup
 
+### Quick Start (Recommended)
+```bash
+# Fix any setup issues automatically
+npm run fix
+
+# Install dependencies
+npm install
+
+# Run diagnostic to check everything
+npm run diagnose
+
+# Start the app
+npm start
+```
+
+### Automated Setup Scripts
+
+**Windows:**
+```cmd
+setup-windows.bat
+```
+
+**macOS/Linux:**
+```bash
+chmod +x setup-unix.sh
+./setup-unix.sh
+```
+
+These scripts will automatically install dependencies, fix common issues, and run diagnostics.
+
+### Manual Setup
+
 1. **Install Dependencies**:
    ```bash
    npm install
@@ -48,6 +80,29 @@ Your bot. Your control. Chat, manage, and monitor your Discord bot locally with 
    - In the Discord Developer Portal, go to "OAuth2" > "URL Generator"
    - Select `bot` scope and appropriate permissions (at minimum: Send Messages, Read Message History)
    - Use the generated URL to invite the bot to your server
+
+## Troubleshooting
+
+If you encounter errors, try these solutions:
+
+### Run the Diagnostic Tool
+```bash
+npm run diagnose
+```
+
+### Run the Quick Fix Tool
+```bash
+npm run fix
+```
+
+### Common Issues
+
+- **"Cannot find module" errors**: Run `npm install`
+- **"Authentication failed"**: Check your bot token is correct
+- **"Missing permissions"**: Re-invite bot with proper permissions
+- **"Port already in use"**: Kill process on port 3000 or use different port
+
+For detailed troubleshooting, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
 5. **Run the Application**:
    ```bash
@@ -112,10 +167,160 @@ npm run mobile:add:android  # Add Android platform
 npm run mobile:add:ios      # Add iOS platform (macOS only)
 npm run mobile:build        # Build and sync to native projects
 npm run mobile:android      # Open Android Studio
-npm run mobile:ios          # Open Xcode (macOS only)
+## Building EXE Installer
+
+### Automated Build Scripts
+
+**PowerShell Script (Recommended):**
+```powershell
+# Run the automated build script
+.\build-exe.ps1
 ```
 
-## Project Structure
+**Batch File (Alternative):**
+```cmd
+build-exe.bat
+```
+
+### Manual PowerShell Commands
+
+If you prefer to run commands manually, here's the complete sequence:
+
+```powershell
+# 1. Check Node.js and npm
+node --version
+npm --version
+
+# 2. Clean previous builds
+Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force build -ErrorAction SilentlyContinue
+
+# 3. Install dependencies
+npm install
+
+# 4. Run diagnostics (optional but recommended)
+npm run diagnose
+
+# 5. Build Windows EXE
+npm run build:win
+
+# 6. Check build output
+Get-ChildItem dist
+```
+
+### Individual Commands Breakdown
+
+**Command 1: Check Prerequisites**
+```powershell
+# Verify Node.js is installed
+node --version
+
+# Verify npm is installed
+npm --version
+
+# Check if you're in the right directory
+Get-Location
+```
+
+**Command 2: Clean Previous Builds**
+```powershell
+# Remove old build files
+Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force build -ErrorAction SilentlyContinue
+```
+
+**Command 3: Install Dependencies**
+```powershell
+# Install all required packages
+npm install
+```
+
+**Command 4: Run Diagnostics (Optional)**
+```powershell
+# Check for configuration issues
+npm run diagnose
+```
+
+**Command 5: Build the EXE**
+```powershell
+# Build Windows installer
+npm run build:win
+```
+
+**Command 6: Verify Build**
+```powershell
+# List created files
+Get-ChildItem dist
+
+# Check file sizes
+Get-ChildItem dist | Select-Object Name, @{Name="Size(MB)";Expression={[math]::Round($_.Length/1MB,2)}}
+```
+
+### Build Output
+
+After successful build, you'll find these files in the `dist` folder:
+
+- **`Local Bot Client Setup X.X.X.exe`** - Windows installer (recommended)
+- **`Local Bot Client X.X.X.exe`** - Portable version
+- **Other build artifacts**
+
+### Installation
+
+1. Go to the `dist` folder
+2. Run `Local Bot Client Setup X.X.X.exe`
+3. Follow the installation wizard
+4. Botrix will be installed and available in your Start Menu
+
+### Troubleshooting Build Issues
+
+**Issue: "electron-builder not found"**
+```powershell
+npm install
+```
+
+**Issue: "Windows Build Tools required"**
+```powershell
+npm install -g windows-build-tools
+```
+
+**Issue: "Permission denied"**
+```powershell
+# Run PowerShell as Administrator, then:
+Start-Process powershell -Verb RunAs
+```
+
+**Issue: "Build fails with strange errors"**
+```powershell
+# Clear npm cache and reinstall
+npm cache clean --force
+npm install
+```
+
+### Build Requirements
+
+- **Node.js 18+**
+- **npm**
+- **Windows 10+** (for building Windows executables)
+- **Administrator privileges** (recommended)
+- **Internet connection** (for downloading dependencies)
+
+### Alternative Build Methods
+
+**Build for current platform only:**
+```powershell
+npm run build
+```
+
+**Build for all platforms (requires cross-compilation setup):**
+```powershell
+npm run dist
+```
+
+**Build portable version:**
+```powershell
+npm run build:win
+# The portable .exe will be in dist folder
+```
 
 ```
 ├── main.js              # Electron main process
