@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Botrix - Your Discord bot, your control. A powerful desktop and mobile app for managing Discord bots locally.">
+    <meta name="keywords" content="Discord, bot, management, desktop app, mobile app, local client">
+    <meta name="author" content="Neuliko">
+    <meta name="theme-color" content="#5865f2">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://neuliko.github.io/botrix/">
+    <meta property="og:title" content="Botrix - Discord Bot Management">
+    <meta property="og:description" content="Your bot. Your control. Chat, manage, and monitor your Discord bot locally with a clean, powerful interface.">
+    <meta property="og:image" content="https://neuliko.github.io/botrix/assets/preview.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://neuliko.github.io/botrix/">
+    <meta property="twitter:title" content="Botrix - Discord Bot Management">
+    <meta property="twitter:description" content="Your bot. Your control. Chat, manage, and monitor your Discord bot locally with a clean, powerful interface.">
+    <meta property="twitter:image" content="https://neuliko.github.io/botrix/assets/preview.png">
+
+    <title>Botrix - Discord Bot Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>Botrix</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#download" class="nav-link">Download</a>
+                <a href="#docs" class="nav-link">Docs</a>
+                <a href="https://github.com/Neuliko/botrix" class="nav-link github-btn" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    Open Source
+                </div>
+                <h1 class="hero-title">
+                    Your Bot.<br>
+                    <span class="highlight">Your Control.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Chat, manage, and monitor your Discord bot locally with a clean, powerful interface.
+                    Available for desktop and mobile devices.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#download" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download Now
+                    </a>
+                    <a href="https://github.com/Neuliko/botrix" class="btn btn-secondary" target="_blank">
+                        <i class="fab fa-github"></i> View Source
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="1000">0</span>+
+                        <span class="stat-label">Downloads</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="50">0</span>+
+                        <span class="stat-label">Contributors</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="10">0</span>k+
+                        <span class="stat-label">Messages Sent</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="mockup-container">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="app-preview">
+                                <div class="preview-header">
+                                    <div class="bot-avatar"></div>
+                                    <div class="bot-info">
+                                        <div class="bot-name">My Awesome Bot</div>
+                                        <div class="bot-status">Online</div>
+                                    </div>
+                                </div>
+                                <div class="preview-chat">
+                                    <div class="message user">
+                                        <div class="message-avatar"></div>
+                                        <div class="message-content">
+                                            <div class="message-text">!ping</div>
+                                        </div>
+                                    </div>
+                                    <div class="message bot">
+                                        <div class="message-avatar bot-avatar"></div>
+                                        <div class="message-content">
+                                            <div class="message-text">Pong! 🏓</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-elements">
+                        <div class="floating-element el-1">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="floating-element el-2">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="floating-element el-3">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-pattern"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Powerful Features</h2>
+                <p>Everything you need to manage your Discord bot effectively</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Chat Interface</h3>
+                    <p>Send messages and commands as your bot with a clean, intuitive interface.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Server Management</h3>
+                    <p>Browse guilds, select channels, and manage your bot across multiple servers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Live Monitoring</h3>
+                    <p>Real-time logs and event monitoring to keep track of your bot's activity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Local</h3>
+                    <p>Your bot tokens stay on your device. No cloud storage, maximum security.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Cross-Platform</h3>
+                    <p>Available for Windows, macOS, Linux, and mobile devices via web app.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>OAuth Security</h3>
+                    <p>Discord OAuth integration ensures only authorized users can access bot controls.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section class="screenshots">
+        <div class="container">
+            <div class="section-header">
+                <h2>Screenshots</h2>
+                <p>See Botrix in action</p>
+            </div>
+            <div class="screenshot-carousel">
+                <div class="screenshot-item active">
+                    <img src="assets/screenshot-1.png" alt="Botrix Main Interface" loading="lazy">
+                    <div class="screenshot-info">
+                        <h3>Main Interface</h3>
+                        <p>Clean sidebar navigation with bot selection and server browsing</p>
+                    </div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="assets/screenshot-2.png" alt="Chat Interface" loading="lazy">
+                    <div class="screenshot-info">
+                        <h3>Chat Panel</h3>
+                        <p>Send messages and commands with real-time message display</p>
+                    </div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="assets/screenshot-3.png" alt="Settings Panel" loading="lazy">
+                    <div class="screenshot-info">
+                        <h3>Settings</h3>
+                        <p>Configure bot tokens and manage authentication securely</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download">
+        <div class="container">
+            <div class="section-header">
+                <h2>Download Botrix</h2>
+                <p>Get started with your local Discord bot management</p>
+            </div>
+            <div class="download-grid">
+                <div class="download-card">
+                    <div class="platform-icon">
+                        <i class="fab fa-windows"></i>
+                    </div>
+                    <h3>Windows</h3>
+                    <p>Native desktop app for Windows 10+</p>
+                    <a href="#" class="btn btn-download">
+                        <i class="fas fa-download"></i> Download .exe
+                    </a>
+                </div>
+                <div class="download-card">
+                    <div class="platform-icon">
+                        <i class="fab fa-apple"></i>
+                    </div>
+                    <h3>macOS</h3>
+                    <p>Native desktop app for macOS 10.15+</p>
+                    <a href="#" class="btn btn-download">
+                        <i class="fas fa-download"></i> Download .dmg
+                    </a>
+                </div>
+                <div class="download-card">
+                    <div class="platform-icon">
+                        <i class="fab fa-linux"></i>
+                    </div>
+                    <h3>Linux</h3>
+                    <p>Native desktop app for Linux distributions</p>
+                    <a href="#" class="btn btn-download">
+                        <i class="fas fa-download"></i> Download .AppImage
+                    </a>
+                </div>
+                <div class="download-card featured">
+                    <div class="platform-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Web App</h3>
+                    <p>Access from any device via web browser</p>
+                    <a href="#" class="btn btn-download btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Open Web App
+                    </a>
+                    <div class="featured-badge">Recommended</div>
+                </div>
+            </div>
+            <div class="source-code">
+                <h3>Build from Source</h3>
+                <p>Want to contribute or customize? Build Botrix from source code.</p>
+                <div class="code-block">
+                    <code>git clone https://github.com/Neuliko/botrix.git<br>cd botrix<br>npm install<br>npm run build</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-robot"></i>
+                        <span>Botrix</span>
+                    </div>
+                    <p>Your bot. Your control. Manage Discord bots locally with style.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/Neuliko/botrix" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://discord.gg" target="_blank">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#download">Download</a></li>
+                        <li><a href="#docs">Documentation</a></li>
+                        <li><a href="https://github.com/Neuliko/botrix/releases" target="_blank">Releases</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="https://github.com/Neuliko/botrix/issues" target="_blank">Issues</a></li>
+                        <li><a href="https://github.com/Neuliko/botrix/discussions" target="_blank">Discussions</a></li>
+                        <li><a href="https://github.com/Neuliko/botrix/pulls" target="_blank">Pull Requests</a></li>
+                        <li><a href="https://github.com/Neuliko/botrix/blob/main/CONTRIBUTING.md" target="_blank">Contributing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="https://github.com/Neuliko/botrix/blob/main/LICENSE" target="_blank">License</a></li>
+                        <li><a href="https://github.com/Neuliko/botrix/blob/main/PRIVACY.md" target="_blank">Privacy</a></li>
+                        <li><a href="https://github.com/Neuliko/botrix/blob/main/TERMS.md" target="_blank">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Botrix. Made with <i class="fas fa-heart"></i> by the open source community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
