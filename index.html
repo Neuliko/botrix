@@ -7,13 +7,18 @@
     <meta name="description" content="A local app for chatting through Discord bots">
     <link rel="manifest" href="public/manifest.json">
     <link rel="apple-touch-icon" href="public/icon-192.png">
-    <title>Local Bot Client</title>
+    <title>Botrix</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="app">
         <!-- Sidebar -->
         <div class="sidebar">
+            <div class="header">
+                <h2>Botrix</h2>
+                <button id="settings-btn" class="settings-btn">⚙️</button>
+            </div>
+
             <div class="bot-selector">
                 <h3>Bots</h3>
                 <select id="bot-select">
@@ -53,6 +58,54 @@
             <div class="logs-panel">
                 <h3>Live Logs</h3>
                 <div class="logs" id="logs"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button id="close-settings" class="close-btn">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h3>Bot Configuration</h3>
+                    <div class="form-group">
+                        <label for="bot-token">Discord Bot Token</label>
+                        <input type="password" id="bot-token" placeholder="Enter your bot token">
+                        <small>Token is stored securely and never displayed again</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="bot-name">Bot Name</label>
+                        <input type="text" id="bot-name" placeholder="My Discord Bot">
+                    </div>
+                    <button id="save-bot-config" class="primary-btn">Save Bot Configuration</button>
+                </div>
+
+                <div class="setting-group">
+                    <h3>Authentication</h3>
+                    <p>Connect your Discord account to securely manage bot permissions:</p>
+                    <button id="discord-oauth-btn" class="oauth-btn">
+                        <img src="https://discord.com/assets/2c21aeda16de354ba5334551a883b481.png" alt="Discord" width="20">
+                        Connect with Discord
+                    </button>
+                    <div id="oauth-status" class="oauth-status">
+                        <span id="oauth-text">Not connected</span>
+                        <div id="oauth-user-info" style="display: none; margin-top: 10px;">
+                            <p>Connected as: <span id="user-name"></span></p>
+                            <button id="logout-oauth-btn" class="secondary-btn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <h3>Security</h3>
+                    <button id="clear-data-btn" class="danger-btn">Clear All Data</button>
+                    <small>This will remove all stored tokens and configurations</small>
+                </div>
             </div>
         </div>
     </div>

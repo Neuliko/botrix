@@ -201,6 +201,75 @@ BOT_NAME=Example Bot
     console.log(logEntry);
   }
 
+  // Save bot configuration from UI input
+  saveBotConfig(token, name) {
+    try {
+      const botId = `ui-bot-${Date.now()}`;
+      const botDir = path.join(__dirname, 'config', botId);
+      fs.mkdirSync(botDir, { recursive: true });
+
+      const envContent = `# Discord Bot Token - Saved from UI
+DISCORD_TOKEN=${token}
+
+# Bot Configuration
+BOT_PREFIX=!
+BOT_NAME=${name}
+`;
+
+      fs.writeFileSync(path.join(botDir, '.env'), envContent);
+
+      // Add to bot configs
+      this.botConfigs.push({
+        id: botId,
+        name: name,
+        path: botDir
+      });
+
+      this.log(`Bot configuration saved for ${name}`);
+      return true;
+    } catch (error) {
+      this.log(`Error saving bot config: ${error.message}`);
+      return false;
+    }
+  }
+
+  // Get stored tokens (without exposing the actual tokens)
+  getStoredTokens() {
+    return this.botConfigs.map(config => ({
+      id: config.id,
+      name: config.name,
+      created: fs.statSync(config.path).birthtime
+    }));
+  }
+
+  // Clear all stored data
+  clearAllData() {
+    try {
+      // Remove all config directories except example
+      const configDir = path.join(__dirname, 'config');
+      const items = fs.readdirSync(configDir);
+
+      for (const item of items) {
+        if (item !== 'example-bot') {
+          const itemPath = path.join(configDir, item);
+          fs.rmSync(itemPath, { recursive: true, force: true });
+        }
+      }
+
+      // Clear clients and configs
+      this.clients.clear();
+      this.botConfigs = [];
+      this.currentBotId = null;
+      this.logs = [];
+
+      this.log('All data cleared');
+      return true;
+    } catch (error) {
+      this.log(`Error clearing data: ${error.message}`);
+      return false;
+    }
+  }
+
   cleanup() {
     for (const [id, client] of this.clients) {
       client.destroy();

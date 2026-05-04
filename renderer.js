@@ -79,6 +79,68 @@ const api = {
       const response = await fetch('/api/reconnect', { method: 'POST' });
       return response.json();
     }
+  },
+
+  async saveBotConfig(token, name) {
+    if (isElectron) {
+      return window.electronAPI.saveBotConfig(token, name);
+    } else {
+      const response = await fetch('/api/save-bot-config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, name })
+      });
+      return response.json();
+    }
+  },
+
+  async getStoredTokens() {
+    if (isElectron) {
+      return window.electronAPI.getStoredTokens();
+    } else {
+      const response = await fetch('/api/stored-tokens');
+      return response.json();
+    }
+  },
+
+  async clearAllData() {
+    if (isElectron) {
+      return window.electronAPI.clearAllData();
+    } else {
+      const response = await fetch('/api/clear-data', { method: 'POST' });
+      return response.json();
+    }
+  },
+
+  async startDiscordOAuth() {
+    if (isElectron) {
+      return window.electronAPI.startDiscordOAuth();
+    } else {
+      const response = await fetch('/api/oauth/start');
+      const data = await response.json();
+      // Open OAuth URL in popup or new window
+      window.open(data.url, 'discord-oauth', 'width=500,height=700');
+    }
+  },
+
+  async getOAuthStatus() {
+    if (isElectron) {
+      // For Electron, we'll implement this later
+      return { authenticated: false, user: null };
+    } else {
+      const response = await fetch('/api/oauth/status');
+      return response.json();
+    }
+  },
+
+  async logoutOAuth() {
+    if (isElectron) {
+      // For Electron, we'll implement this later
+      return true;
+    } else {
+      const response = await fetch('/api/oauth/logout', { method: 'POST' });
+      return response.json();
+    }
   }
 };
 
@@ -91,6 +153,18 @@ const messageInput = document.getElementById('message-input');
 const sendBtn = document.getElementById('send-btn');
 const chatMessages = document.getElementById('chat-messages');
 const logsContainer = document.getElementById('logs');
+
+// Settings modal elements
+const settingsBtn = document.getElementById('settings-btn');
+const settingsModal = document.getElementById('settings-modal');
+const closeSettings = document.getElementById('close-settings');
+const botTokenInput = document.getElementById('bot-token');
+const botNameInput = document.getElementById('bot-name');
+const saveBotConfigBtn = document.getElementById('save-bot-config');
+const discordOauthBtn = document.getElementById('discord-oauth-btn');
+const oauthStatus = document.getElementById('oauth-status');
+const oauthText = document.getElementById('oauth-text');
+const clearDataBtn = document.getElementById('clear-data-btn');
 
 // Initialize the app
 async function init() {
@@ -268,6 +342,121 @@ if ('serviceWorker' in navigator) {
                 console.log('ServiceWorker registration failed');
             });
     });
+}
+
+// Settings modal functions
+function openSettingsModal() {
+    settingsModal.classList.add('show');
+    loadStoredTokens();
+    checkOAuthStatus();
+}
+
+function closeSettingsModal() {
+    settingsModal.classList.remove('show');
+}
+
+async function loadStoredTokens() {
+    try {
+        const tokens = await api.getStoredTokens();
+        // Populate the form with stored data (but don't show the token)
+        if (tokens.length > 0) {
+            const latestToken = tokens[tokens.length - 1];
+            botNameInput.value = latestToken.name || '';
+            // Don't populate token input for security
+        }
+    } catch (error) {
+        console.error('Error loading stored tokens:', error);
+    }
+}
+
+async function saveBotConfig() {
+    const token = botTokenInput.value.trim();
+    const name = botNameInput.value.trim() || 'My Bot';
+
+    if (!token) {
+        alert('Please enter a bot token');
+        return;
+    }
+
+    try {
+        const success = await api.saveBotConfig(token, name);
+        if (success) {
+            alert('Bot configuration saved successfully!');
+            botTokenInput.value = '';
+            botNameInput.value = '';
+            closeSettingsModal();
+            await loadBots(); // Refresh bot list
+        } else {
+            alert('Failed to save bot configuration');
+        }
+    } catch (error) {
+        console.error('Error saving bot config:', error);
+        alert('Error saving bot configuration');
+    }
+}
+
+async function startDiscordOAuth() {
+    try {
+        await api.startDiscordOAuth();
+        // For web version, this will redirect
+    } catch (error) {
+        console.error('Error starting OAuth:', error);
+    }
+}
+
+async function checkOAuthStatus() {
+    try {
+        const status = await api.getOAuthStatus();
+        const oauthUserInfo = document.getElementById('oauth-user-info');
+        const userName = document.getElementById('user-name');
+        const logoutBtn = document.getElementById('logout-oauth-btn');
+
+        if (status.authenticated && status.user) {
+            oauthStatus.classList.add('connected');
+            oauthText.textContent = 'Connected to Discord';
+            userName.textContent = `${status.user.username}#${status.user.discriminator}`;
+            oauthUserInfo.style.display = 'block';
+            logoutBtn.style.display = 'inline-block';
+        } else {
+            oauthStatus.classList.remove('connected');
+            oauthText.textContent = 'Not connected';
+            oauthUserInfo.style.display = 'none';
+            logoutBtn.style.display = 'none';
+        }
+    } catch (error) {
+        console.error('Error checking OAuth status:', error);
+        oauthStatus.classList.remove('connected');
+        oauthText.textContent = 'Not connected';
+        document.getElementById('oauth-user-info').style.display = 'none';
+    }
+}
+
+async function logoutOAuth() {
+    try {
+        await api.logoutOAuth();
+        await checkOAuthStatus();
+    } catch (error) {
+        console.error('Error logging out:', error);
+    }
+}
+
+// Settings modal event listeners
+settingsBtn.addEventListener('click', openSettingsModal);
+closeSettings.addEventListener('click', closeSettingsModal);
+settingsModal.addEventListener('click', (e) => {
+    if (e.target === settingsModal) {
+        closeSettingsModal();
+    }
+});
+
+saveBotConfigBtn.addEventListener('click', saveBotConfig);
+discordOauthBtn.addEventListener('click', startDiscordOAuth);
+clearDataBtn.addEventListener('click', clearAllData);
+
+// OAuth logout button
+const logoutOauthBtn = document.getElementById('logout-oauth-btn');
+if (logoutOauthBtn) {
+    logoutOauthBtn.addEventListener('click', logoutOAuth);
 }
 
 // Initialize when DOM is loaded

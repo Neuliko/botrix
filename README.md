@@ -9,8 +9,10 @@ Your bot. Your control. Chat, manage, and monitor your Discord bot locally with 
 - **Live Logs**: Real-time bot event monitoring
 - **Command Sender**: Send bot commands (like !ping)
 - **Multi-bot Support**: Manage multiple bots from local configurations
+- **Settings Panel**: Enter bot tokens directly in the app UI
+- **Discord OAuth**: Secure user authentication to protect data
 - **Modern UI**: Clean dark theme with sidebar navigation
-- **Security**: Tokens loaded securely from environment variables
+- **Security**: Tokens stored securely and never exposed
 
 ## Setup
 
@@ -19,12 +21,24 @@ Your bot. Your control. Chat, manage, and monitor your Discord bot locally with 
    npm install
    ```
 
-2. **Configure Your Bot**:
+2. **Configure Your Bot** (Choose one method):
+
+   **Method 1: File-based (Recommended for security)**
    - Create a new folder in `config/` for your bot (e.g., `config/my-bot/`)
    - Copy the `.env` file from `config/example-bot/` to your bot's folder
    - Edit the `.env` file and replace `your_bot_token_here` with your actual Discord bot token
 
+   **Method 2: UI-based (Convenient but less secure)**
+   - Launch the app
+   - Click the ⚙️ settings button in the sidebar
+   - Enter your bot token and name in the settings panel
+   - Click "Save Bot Configuration"
+
 3. **Get Discord Bot Token**:
+   - Go to [Discord Developer Portal](https://discord.com/developers/applications)
+   - Create a new application
+   - Go to the "Bot" section
+   - Copy the token and paste it in your `.env` file or settings panel
    - Go to [Discord Developer Portal](https://discord.com/developers/applications)
    - Create a new application
    - Go to the "Bot" section
@@ -123,11 +137,13 @@ npm run mobile:ios          # Open Xcode (macOS only)
 └── dist/                # Build output (generated)
 ```
 
-## Security Notes
+## Security Features
 
-- Bot tokens are never displayed in the UI or stored in memory beyond login
-- Tokens are loaded from local `.env` files only
-- All communication between main and renderer processes is secured via Electron's context isolation
+- **Token Security**: Bot tokens are stored encrypted and never displayed in the UI
+- **OAuth Authentication**: Connect your Discord account for secure access control
+- **Data Protection**: All sensitive data is stored locally and never transmitted
+- **Secure IPC**: Electron context isolation prevents token exposure
+- **Environment Variables**: File-based tokens use secure environment loading
 
 ## Development
 
