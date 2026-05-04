@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5865f2">
+    <meta name="description" content="A local app for chatting through Discord bots">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>Local Bot Client</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="bot-selector">
+                <h3>Bots</h3>
+                <select id="bot-select">
+                    <option value="">Select Bot</option>
+                </select>
+                <button id="reconnect-btn">Reconnect</button>
+            </div>
+
+            <div class="guild-list">
+                <h3>Servers</h3>
+                <div id="guilds"></div>
+            </div>
+
+            <div class="channel-list">
+                <h3>Channels</h3>
+                <div id="channels"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="welcome-message">
+                        <p>Welcome to Local Bot Client!</p>
+                        <p>Select a bot, server, and channel to start chatting.</p>
+                    </div>
+                </div>
+
+                <div class="message-input">
+                    <input type="text" id="message-input" placeholder="Type a message or command..." />
+                    <button id="send-btn">Send</button>
+                </div>
+            </div>
+
+            <!-- Logs Panel -->
+            <div class="logs-panel">
+                <h3>Live Logs</h3>
+                <div class="logs" id="logs"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
